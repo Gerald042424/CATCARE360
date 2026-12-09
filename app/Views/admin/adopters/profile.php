@@ -35,15 +35,15 @@
         <div class="card">
             <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-lg font-bold">Monitoring Overview</h2><?php if ($selectedAdoption): ?><p class="mt-1 text-sm text-slate-500"><?= esc($selectedAdoption['name']) ?> only</p><?php endif; ?></div><?php if ($selectedAdoption): ?><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold <?= $selectedSnapshot['flag'] === 'None' ? 'bg-slate-100 text-slate-600' : ($selectedSnapshot['flag'] === 'WANTED' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700') ?>"><?= esc($selectedSnapshot['flag']) ?></span><?php endif; ?></div>
             <?php if (! $selectedAdoption): ?>
-                <p class="mt-4 text-lg font-semibold text-slate-700">Not started</p><p class="mt-1 text-sm text-slate-500">No active adoption is under monitoring yet.</p>
+                <p class="mt-4 text-lg font-semibold text-slate-700">Not Started</p><p class="mt-1 text-sm text-slate-500">No active adoption is under monitoring yet.</p>
             <?php elseif (! $selectedSnapshot['has_started']): ?>
-                <p class="mt-4 text-lg font-semibold text-adopted-700">On track</p><p class="mt-1 text-sm text-slate-500">No required check-in is due yet. The compliance score will start on the first due date.</p>
+                <p class="mt-4 text-lg font-semibold text-adopted-700">On Track</p><p class="mt-1 text-sm text-slate-500">No required check-in is due yet. The compliance score will start on the first due date.</p>
             <?php else: ?>
                 <div class="mt-4 text-5xl font-bold text-rescue-600"><?= esc($selectedSnapshot['score']) ?>%</div>
                 <p class="mt-2 text-sm text-slate-500"><?= esc($selectedSnapshot['verified_expected_count']) ?> of <?= esc($selectedSnapshot['expected_count']) ?> due check-ins verified</p>
                 <div class="mt-4 h-3 rounded-full bg-slate-100"><div class="h-3 rounded-full bg-rescue-600" style="width:<?= esc($selectedSnapshot['score']) ?>%"></div></div>
             <?php endif; ?>
-            <?php if ($selectedAdoption): ?><div class="mt-5 border-t border-slate-100 pt-4 text-sm"><span class="text-slate-500">Next check-in:</span> <strong><?= $selectedSnapshot['next_check_in'] ? esc(date('M d, Y', strtotime($selectedSnapshot['next_check_in']))) : 'All checkpoints completed' ?></strong></div><?php endif; ?>
+            <?php if ($selectedAdoption): ?><div class="mt-5 border-t border-slate-100 pt-4 text-sm"><span class="text-slate-500">Next Check-In:</span> <strong><?= $selectedSnapshot['next_check_in'] ? esc(date('M d, Y', strtotime($selectedSnapshot['next_check_in']))) : 'All Checkpoints Completed' ?></strong></div><?php endif; ?>
         </div>
 
         <div class="card">
